@@ -14,8 +14,10 @@
 //! # Examples
 //!
 //! ```
-//! use rand;
-//! use rand::distr::{Bernoulli, Distribution, Uniform};
+//! use rand::{
+//!     self,
+//!     distr::{Bernoulli, Distribution, Uniform},
+//! };
 //!
 //! let mut rng = rand::rng();
 //! let coin = Bernoulli::new(0.5).unwrap();
@@ -31,8 +33,12 @@
 pub mod uniform;
 pub mod weighted;
 
+use std::{
+    fmt::{self, Debug, Display, Formatter},
+    marker::PhantomData,
+};
+
 pub use self::{uniform::Uniform, weighted::WeightedIndex};
-use std::{fmt::{self, Debug, Display, Formatter}, marker::PhantomData};
 use crate::Rng;
 
 /// A probability distribution: something values of type `T` can be drawn
@@ -41,8 +47,10 @@ use crate::Rng;
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Distribution, Uniform};
+/// use rand::{
+///     self,
+///     distr::{Distribution, Uniform},
+/// };
 ///
 /// let die = Uniform::new_inclusive(1, 6).unwrap();
 /// let roll: i32 = die.sample(&mut rand::rng());
@@ -57,8 +65,10 @@ pub trait Distribution<T> {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::distr::{Distribution, Uniform};
+    /// use rand::{
+    ///     self,
+    ///     distr::{Distribution, Uniform},
+    /// };
     ///
     /// let mut rng = rand::rng();
     /// let v: Vec<u32> = Uniform::new(0u32, 100)
@@ -84,8 +94,10 @@ pub trait Distribution<T> {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::distr::{Distribution, Uniform};
+    /// use rand::{
+    ///     self,
+    ///     distr::{Distribution, Uniform},
+    /// };
     ///
     /// let even = Uniform::new(0u32, 50)
     ///     .unwrap()
@@ -155,8 +167,10 @@ where
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Distribution, StandardUniform};
+/// use rand::{
+///     self,
+///     distr::{Distribution, StandardUniform},
+/// };
 ///
 /// let mut rng = rand::rng();
 /// let x: f32 = StandardUniform.sample(&mut rng);
@@ -175,8 +189,10 @@ pub type Standard = StandardUniform;
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Distribution, Open01};
+/// use rand::{
+///     self,
+///     distr::{Distribution, Open01},
+/// };
 ///
 /// let x: f64 = Open01.sample(&mut rand::rng());
 /// assert!(x > 0.0 && x < 1.0);
@@ -190,8 +206,10 @@ pub struct Open01;
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Distribution, OpenClosed01};
+/// use rand::{
+///     self,
+///     distr::{Distribution, OpenClosed01},
+/// };
 ///
 /// let x: f64 = OpenClosed01.sample(&mut rand::rng());
 /// assert!(x > 0.0 && x <= 1.0);
@@ -204,8 +222,10 @@ pub struct OpenClosed01;
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Alphanumeric, SampleString};
+/// use rand::{
+///     self,
+///     distr::{Alphanumeric, SampleString},
+/// };
 ///
 /// let id = Alphanumeric.sample_string(&mut rand::rng(), 16);
 /// assert_eq!(id.len(), 16);
@@ -403,8 +423,10 @@ impl Distribution<u8> for Alphanumeric {
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Alphanumeric, SampleString};
+/// use rand::{
+///     self,
+///     distr::{Alphanumeric, SampleString},
+/// };
 ///
 /// let mut s = String::from("id-");
 /// Alphanumeric.append_string(&mut rand::rng(), &mut s, 8);
@@ -445,8 +467,10 @@ impl SampleString for StandardUniform {
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Bernoulli, Distribution};
+/// use rand::{
+///     self,
+///     distr::{Bernoulli, Distribution},
+/// };
 ///
 /// let d = Bernoulli::new(0.3).unwrap();
 /// let v: bool = d.sample(&mut rand::rng());

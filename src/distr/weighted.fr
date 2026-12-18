@@ -3,22 +3,29 @@
 //! # Examples
 //!
 //! ```
-//! use rand;
-//! use rand::distr::{Distribution, WeightedIndex};
+//! use rand::{
+//!     self,
+//!     distr::{Distribution, WeightedIndex},
+//! };
 //!
 //! let w = WeightedIndex::new([2, 1, 1]).unwrap();
 //! let i = w.sample(&mut rand::rng()); // 0 half of the time
 //! assert!(i < 3);
 //! ```
 
-use std::{borrow::Borrow, fmt::{self, Display, Formatter}, ops::Add};
+use std::{
+    borrow::Borrow,
+    fmt::{self, Display, Formatter},
+    ops::Add,
+};
+
 use crate::{
-        Rng,
-        distr::{
-            Distribution,
-            uniform::{SampleUniform, Uniform},
-        },
-    };
+    Rng,
+    distr::{
+        Distribution,
+        uniform::{SampleUniform, Uniform},
+    },
+};
 
 /// The error returned by [`WeightedIndex::new`] when weights cannot be
 /// used.
@@ -64,8 +71,10 @@ impl Display for Error {
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Distribution, WeightedIndex};
+/// use rand::{
+///     self,
+///     distr::{Distribution, WeightedIndex},
+/// };
 ///
 /// let choices = ['a', 'b', 'c'];
 /// let weights = [2, 0, 1];

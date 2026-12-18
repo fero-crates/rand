@@ -1,18 +1,19 @@
 //! Random choice and shuffling, as `rand::seq`.
 //!
 //! - [`IndexedRandom`](crate::seq::IndexedRandom) (`choose`,
-//!   `choose_multiple`),
-//!   [`IndexedMutRandom`](crate::seq::IndexedMutRandom) (`choose_mut`)
-//!   and [`SliceRandom`](crate::seq::SliceRandom) (`shuffle`,
+//!   `choose_multiple`), [`IndexedMutRandom`](crate::seq::IndexedMutRandom)
+//!   (`choose_mut`) and [`SliceRandom`](crate::seq::SliceRandom) (`shuffle`,
 //!   `partial_shuffle`) for slices, `Vec`s and arrays;
-//! - [`IteratorRandom`](crate::seq::IteratorRandom) (`choose`,
-//!   `choose_stable`, `choose_multiple`) for iterators.
+//! - [`IteratorRandom`](crate::seq::IteratorRandom) (`choose`, `choose_stable`,
+//!   `choose_multiple`) for iterators.
 //!
 //! # Examples
 //!
 //! ```
-//! use rand;
-//! use rand::seq::{IndexedRandom, SliceRandom};
+//! use rand::{
+//!     self,
+//!     seq::{IndexedRandom, SliceRandom},
+//! };
 //!
 //! let mut rng = rand::rng();
 //! let mut cards = vec!["A", "K", "Q", "J"];
@@ -31,8 +32,7 @@ use crate::{
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::seq::IndexedRandom;
+/// use rand::{self, seq::IndexedRandom};
 ///
 /// let choices = [1, 2, 4, 8, 16, 32];
 /// let mut rng = rand::rng();
@@ -49,8 +49,7 @@ pub trait IndexedRandom {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::seq::IndexedRandom;
+    /// use rand::{self, seq::IndexedRandom};
     ///
     /// let v = vec!["red", "green", "blue"];
     /// let c = v.choose(&mut rand::rng()).unwrap();
@@ -69,8 +68,7 @@ pub trait IndexedRandom {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::seq::IndexedRandom;
+    /// use rand::{self, seq::IndexedRandom};
     ///
     /// let v = vec![1, 2, 3, 4, 5];
     /// let picked: Vec<&i32> = v.choose_multiple(&mut rand::rng(), 3).collect();
@@ -92,8 +90,7 @@ pub trait IndexedMutRandom: IndexedRandom {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::seq::IndexedMutRandom;
+    /// use rand::{self, seq::IndexedMutRandom};
     ///
     /// let mut v = vec![0, 0, 0];
     /// *v.choose_mut(&mut rand::rng()).unwrap() += 1;
@@ -110,8 +107,7 @@ pub trait SliceRandom: IndexedMutRandom {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::seq::SliceRandom;
+    /// use rand::{self, seq::SliceRandom};
     ///
     /// let mut v = vec![1, 2, 3, 4, 5];
     /// v.shuffle(&mut rand::rng());
@@ -130,8 +126,7 @@ pub trait SliceRandom: IndexedMutRandom {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::seq::SliceRandom;
+    /// use rand::{self, seq::SliceRandom};
     ///
     /// let mut v = vec![1, 2, 3, 4, 5, 6];
     /// let (picked, rest) = v.partial_shuffle(&mut rand::rng(), 2);
@@ -275,8 +270,7 @@ impl<T, const N: usize> SliceRandom for [T; N] {
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::seq::IteratorRandom;
+/// use rand::{self, seq::IteratorRandom};
 ///
 /// let even = (1..100)
 ///     .filter(|x: &i32| -> bool { x % 2 == 0 })
@@ -315,8 +309,7 @@ pub trait IteratorRandom: Iterator + Sized {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::seq::IteratorRandom;
+    /// use rand::{self, seq::IteratorRandom};
     ///
     /// let sample = (0..1000).choose_multiple(&mut rand::rng(), 5);
     /// assert_eq!(sample.len(), 5);

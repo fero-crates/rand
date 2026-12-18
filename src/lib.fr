@@ -1,20 +1,18 @@
-//! Random numbers, as Rust's `rand` crate (0.9 names, with the common 0.8
-//! names kept as aliases).
+//! Random number generation and distributions.
 //!
-//! - Generators: [`rng()`](crate::rng) (the thread's generator, seeded
-//!   from the operating system), [`StdRng`](crate::rngs::StdRng) and
+//! - Generators: [`rng()`](crate::rng) (the thread's generator, seeded from the
+//!   operating system), [`StdRng`](crate::rngs::StdRng) and
 //!   [`SmallRng`](crate::rngs::SmallRng) (seedable, reproducible),
 //!   [`OsRng`](crate::rngs::OsRng) (the operating system's source).
-//! - The [`Rng`](crate::Rng) methods draw values: `random`,
-//!   `random_range`, `random_bool`, `fill`, `sample`...
-//! - [`distr`](crate::distr) has distributions, and
-//!   [`seq`](crate::seq) picks from and shuffles sequences.
+//! - The [`Rng`](crate::Rng) methods draw values: `random`, `random_range`,
+//!   `random_bool`, `fill`, `sample`...
+//! - [`distr`](crate::distr) has distributions, and [`seq`](crate::seq) picks
+//!   from and shuffles sequences.
 //!
-//! The same seed gives the same values as rand 0.9. Random values of a type
-//! come from the [`StandardUniform`](crate::distr::StandardUniform)
-//! distribution: every integer type over all its values, `f32` and `f64`
-//! in `[0, 1)`, `bool`, `char`, tuples of up to 6 and arrays of such types.
-//! Differences from rand are listed in `docs/spec/std-diff.md`.
+//! Random values of a type come from the
+//! [`StandardUniform`](crate::distr::StandardUniform) distribution: every
+//! integer type over all its values, `f32` and `f64` in `[0, 1)`, `bool`,
+//! `char`, tuples of up to 6 elements, and arrays of such types.
 //!
 //! # Examples
 //!
@@ -60,15 +58,16 @@ mod os;
 pub mod rngs;
 pub mod seq;
 
+use std::marker::PhantomData;
+
 pub use self::{
     core::{CryptoRng, OsError, RngCore, SeedableRng, TryRngCore},
     rngs::ThreadRng,
 };
-use std::marker::PhantomData;
 use crate::distr::{
-        Bernoulli, DistIter, Distribution, StandardUniform,
-        uniform::{SampleRange, SampleUniform},
-    };
+    Bernoulli, DistIter, Distribution, StandardUniform,
+    uniform::{SampleRange, SampleUniform},
+};
 
 /// rand 0.8's name of the [`distr`](crate::distr) module.
 pub mod distributions {

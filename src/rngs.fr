@@ -9,7 +9,12 @@
 //! | [`ChaCha8Rng`](crate::rngs::ChaCha8Rng), [`ChaCha12Rng`](crate::rngs::ChaCha12Rng), [`ChaCha20Rng`](crate::rngs::ChaCha20Rng) | ChaCha (`rand_chacha`) | yes | yes |
 //! | [`mock::StepRng`](crate::rngs::mock::StepRng) | a counter, for tests | no | no |
 
-use std::{cell::UnsafeCell, fmt::{self, Debug, Formatter}, rc::Rc};
+use std::{
+    cell::UnsafeCell,
+    fmt::{self, Debug, Formatter},
+    rc::Rc,
+};
+
 use crate::core::{ChaChaCore, CryptoRng, OsError, RngCore, SeedableRng, TryRngCore, Xoshiro256};
 
 // --- ThreadRng ---------------------------------------------------------------

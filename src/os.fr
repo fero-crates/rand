@@ -4,6 +4,7 @@
 
 #[cfg(target_os = "linux")]
 use std::io::Read;
+
 use crate::core::OsError;
 
 #[cfg(target_os = "macos")]
@@ -41,7 +42,10 @@ pub fn fill(dest: &mut [u8]) -> Result<(), OsError> {
         };
         let r = unsafe { getentropy(dest.as_mut_ptr().add(i), n) };
         if r != 0 {
-            return Err(OsError::new(std::io::Error::last_os_error().raw_os_error().unwrap_or(0), "getentropy failed"));
+            return Err(OsError::new(
+                std::io::Error::last_os_error().raw_os_error().unwrap_or(0),
+                "getentropy failed",
+            ));
         }
         i += n;
     }

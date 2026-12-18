@@ -9,7 +9,11 @@
 //! The draws are rand 0.9's (the same values for the same seed): see the
 //! integer and float sections.
 
-use std::{fmt::{self, Debug, Display, Formatter}, ops::{Range, RangeInclusive}};
+use std::{
+    fmt::{self, Debug, Display, Formatter},
+    ops::{Range, RangeInclusive},
+};
+
 use crate::{Rng, RngCore, distr::Distribution};
 
 /// The error returned when a range cannot be sampled.
@@ -157,8 +161,10 @@ impl<T: SampleUniform> SampleRange<T> for RangeInclusive<T> {
 /// # Examples
 ///
 /// ```
-/// use rand;
-/// use rand::distr::{Distribution, Uniform};
+/// use rand::{
+///     self,
+///     distr::{Distribution, Uniform},
+/// };
 ///
 /// let die = Uniform::new_inclusive(1, 6).unwrap();
 /// let mut rng = rand::rng();
@@ -207,8 +213,10 @@ impl<X: SampleUniform> Uniform<X> {
     /// # Examples
     ///
     /// ```
-    /// use rand;
-    /// use rand::distr::{Distribution, Uniform};
+    /// use rand::{
+    ///     self,
+    ///     distr::{Distribution, Uniform},
+    /// };
     ///
     /// let c: char = Uniform::new_inclusive('a', 'z')
     ///     .unwrap()
