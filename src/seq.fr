@@ -164,7 +164,7 @@ impl<T> IndexedRandom for [T] {
     type Output = T;
 
     fn choose<R: Rng + ?Sized>(&self, rng: &mut R) -> Option<&T> {
-        if self.len() == 0 {
+        if self.is_empty() {
             return None;
         }
         let i = gen_index(rng, self.len());
@@ -187,7 +187,7 @@ impl<T> IndexedRandom for [T] {
 
 impl<T> IndexedMutRandom for [T] {
     fn choose_mut<R: Rng + ?Sized>(&mut self, rng: &mut R) -> Option<&mut T> {
-        if self.len() == 0 {
+        if self.is_empty() {
             return None;
         }
         let i = gen_index(rng, self.len());
