@@ -1,0 +1,57 @@
+use std::bench::{Bencher, black_box};
+
+use rand::{
+    Rng, RngCore, SeedableRng,
+    rngs::{SmallRng, StdRng},
+    seq::SliceRandom,
+};
+
+#[bench]
+fn small_rng_u64(b: &mut Bencher) {
+    let mut rng = SmallRng::seed_from_u64(0x9E37_79B9_7F4A_7C15);
+    b.set_bytes(8);
+    b.iter(|| black_box(rng.next_u64()));
+}
+
+#[bench]
+fn std_rng_u64(b: &mut Bencher) {
+    let mut rng = StdRng::seed_from_u64(0x9E37_79B9_7F4A_7C15);
+    b.set_bytes(8);
+    b.iter(|| black_box(rng.next_u64()));
+}
+
+#[bench]
+fn small_rng_fill_bytes_4k(b: &mut Bencher) {
+    let mut rng = SmallRng::seed_from_u64(42);
+    let mut buf = [0u8; 4096];
+    b.set_bytes(buf.len() as u64);
+    b.iter(|| {
+        rng.fill_bytes(black_box(&mut buf));
+        black_box(buf[0])
+    });
+}
+
+#[bench]
+fn std_rng_fill_bytes_4k(b: &mut Bencher) {
+    let mut rng = StdRng::seed_from_u64(42);
+    let mut buf = [0u8; 4096];
+    b.set_bytes(buf.len() as u64);
+    b.iter(|| {
+        rng.fill_bytes(black_box(&mut buf));
+        black_box(buf[0])
+    });
+}
+
+#[bench]
+fn small_rng_range_and_shuffle_256(b: &mut Bencher) {
+    let mut rng = SmallRng::seed_from_u64(7);
+    let mut items: Vec<u32> = Vec::with_capacity(256);
+    for i in 0..256u32 {
+        items.push(i);
+    }
+    b.iter(|| {
+        items.as_mut_slice().shuffle(&mut rng);
+        let idx = rng.random_range(0..256usize);
+        black_box(items[idx])
+    });
+}
