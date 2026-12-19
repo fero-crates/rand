@@ -74,7 +74,7 @@ pub mod distributions {
     pub use crate::distr::{uniform, *};
 }
 
-/// The ChaCha generators, as the `rand_chacha` crate.
+/// The ChaCha cryptographically secure random number generators.
 pub mod chacha {
     pub use crate::rngs::{ChaCha8Rng, ChaCha12Rng, ChaCha20Rng};
 }

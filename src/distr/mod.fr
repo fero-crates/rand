@@ -503,7 +503,7 @@ const SCALE: f64 = 18446744073709551616.0;
 impl Bernoulli {
     /// Creates the distribution that gives `true` with probability `p`.
     ///
-    /// The probability is kept with 64 bits of precision, as in rand.
+    /// The probability is stored with 64 bits of precision.
     ///
     /// # Errors
     ///
