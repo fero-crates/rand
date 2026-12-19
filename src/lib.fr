@@ -25,7 +25,7 @@
 //! let mut rng = rand::rng();
 //! let die = rng.random_range(1..=6);
 //! assert!(die >= 1 && die <= 6);
-//! let coin: bool = rng.random_bool(0.5);
+//! let _coin: bool = rng.random_bool(0.5);
 //! let mut bytes = [0u8; 16];
 //! rng.fill(&mut bytes);
 //! ```
@@ -112,7 +112,7 @@ pub mod prelude {
 /// use rand::{self, Rng};
 ///
 /// let mut rng = rand::rng();
-/// let n: u8 = rng.random();
+/// let _n: u8 = rng.random();
 /// let f = rng.random_range(-1.0..1.0);
 /// assert!(f >= -1.0 && f < 1.0);
 /// ```
@@ -136,8 +136,8 @@ pub fn thread_rng() -> ThreadRng {
 /// ```
 /// use rand;
 ///
-/// let x: u8 = rand::random();
-/// let (a, b) = rand::random::<(f64, bool)>();
+/// let _x: u8 = rand::random();
+/// let (a, _b) = rand::random::<(f64, bool)>();
 /// assert!(a >= 0.0 && a < 1.0);
 /// ```
 pub fn random<T>() -> T
@@ -255,9 +255,9 @@ pub fn fill<T: Fill + ?Sized>(dest: &mut T) {
 /// use rand::{Rng, SeedableRng, rngs::SmallRng};
 ///
 /// let mut rng = SmallRng::seed_from_u64(1);
-/// let x: u32 = rng.random();
+/// let _x: u32 = rng.random();
 /// let y = rng.random_range(0..100);
-/// let z = rng.random_bool(0.25);
+/// let _z = rng.random_bool(0.25);
 /// assert!(y < 100);
 /// ```
 pub trait Rng: RngCore {
@@ -272,11 +272,11 @@ pub trait Rng: RngCore {
     /// use rand::{self, Rng};
     ///
     /// let mut rng = rand::rng();
-    /// let x: u32 = rng.random();
+    /// let _x: u32 = rng.random();
     /// let y = rng.random::<f64>();
     /// assert!(y >= 0.0 && y < 1.0);
-    /// let arr: [u8; 4] = rng.random();
-    /// let (a, b): (i8, bool) = rng.random();
+    /// let _arr: [u8; 4] = rng.random();
+    /// let (_a, _b): (i8, bool) = rng.random();
     /// ```
     fn random<T>(&mut self) -> T
     where
@@ -356,7 +356,7 @@ pub trait Rng: RngCore {
     /// use rand::{self, Rng};
     ///
     /// let mut rng = rand::rng();
-    /// let heads = rng.random_bool(0.5);
+    /// let _heads = rng.random_bool(0.5);
     /// assert!(rng.random_bool(1.0));
     /// ```
     fn random_bool(&mut self, p: f64) -> bool {
@@ -378,7 +378,7 @@ pub trait Rng: RngCore {
     /// use rand::{self, Rng};
     ///
     /// let mut rng = rand::rng();
-    /// let one_in_six = rng.random_ratio(1, 6);
+    /// let _one_in_six = rng.random_ratio(1, 6);
     /// assert!(rng.random_ratio(2, 2));
     /// ```
     fn random_ratio(&mut self, numerator: u32, denominator: u32) -> bool {

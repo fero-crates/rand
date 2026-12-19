@@ -15,8 +15,8 @@ use std::fmt::{self, Debug, Display, Formatter};
 /// use rand::{RngCore, SeedableRng, rngs::StdRng};
 ///
 /// let mut rng = StdRng::seed_from_u64(3);
-/// let a = rng.next_u32();
-/// let b = rng.next_u64();
+/// let _a = rng.next_u32();
+/// let _b = rng.next_u64();
 /// let mut buf = [0u8; 10];
 /// rng.fill_bytes(&mut buf);
 /// ```
@@ -53,7 +53,7 @@ impl<'a, R: RngCore + ?Sized> RngCore for &'a mut R {
 ///
 /// let mut key = [0u8; 32];
 /// OsRng.try_fill_bytes(&mut key).unwrap();
-/// let n = OsRng.try_next_u64().unwrap();
+/// let _n = OsRng.try_next_u64().unwrap();
 /// ```
 pub trait TryRngCore {
     /// Returns the next random `u32`.
@@ -109,7 +109,7 @@ impl<'a, R: TryRngCore + ?Sized> TryRngCore for &'a mut R {
 ///     key
 /// }
 ///
-/// let key = make_key(&mut rand::rng());
+/// let _key = make_key(&mut rand::rng());
 /// ```
 pub trait CryptoRng: RngCore {}
 
@@ -164,9 +164,9 @@ impl Debug for OsError {
 ///
 /// let mut a = StdRng::seed_from_u64(42);
 /// let mut b = StdRng::from_seed([7u8; 32]);
-/// let mut c = StdRng::from_rng(&mut a);
-/// let mut d = StdRng::from_os_rng();
-/// let x: u64 = b.random();
+/// let _c = StdRng::from_rng(&mut a);
+/// let _d = StdRng::from_os_rng();
+/// let _x: u64 = b.random();
 /// ```
 pub trait SeedableRng: Sized {
     /// The seed: a byte array (`[u8; 32]` for the generators in std).

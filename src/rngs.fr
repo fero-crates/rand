@@ -33,7 +33,7 @@ use crate::core::{ChaChaCore, CryptoRng, OsError, RngCore, SeedableRng, TryRngCo
 /// use rand::{self, Rng};
 ///
 /// let mut rng = rand::rng();
-/// let x: u64 = rng.random();
+/// let _x: u64 = rng.random();
 /// let y = rng.random_range(0..10);
 /// assert!(y < 10);
 /// ```
@@ -150,7 +150,7 @@ impl Debug for ThreadRng {
 /// assert_eq!(a.random::<u32>(), b.random::<u32>());
 ///
 /// // Seeded from the operating system: not reproducible.
-/// let mut r = StdRng::from_os_rng();
+/// let _r = StdRng::from_os_rng();
 /// ```
 #[derive(Clone)]
 pub struct StdRng {
@@ -261,7 +261,7 @@ impl SeedableRng for SmallRng {
 ///
 /// let mut key = [0u8; 16];
 /// OsRng.try_fill_bytes(&mut key).unwrap();
-/// let n = OsRng.next_u32();
+/// let _n = OsRng.next_u32();
 /// ```
 #[derive(Clone, Copy, Debug, Default)]
 pub struct OsRng;

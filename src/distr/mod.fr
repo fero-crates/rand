@@ -21,7 +21,7 @@
 //!
 //! let mut rng = rand::rng();
 //! let coin = Bernoulli::new(0.5).unwrap();
-//! let heads: bool = coin.sample(&mut rng);
+//! let _heads: bool = coin.sample(&mut rng);
 //! let digits: Vec<u8> = Uniform::new(0u8, 10)
 //!     .unwrap()
 //!     .sample_iter(&mut rng)
@@ -175,7 +175,7 @@ where
 /// let mut rng = rand::rng();
 /// let x: f32 = StandardUniform.sample(&mut rng);
 /// assert!(x >= 0.0 && x < 1.0);
-/// let pair: (u8, bool) = StandardUniform.sample(&mut rng);
+/// let _pair: (u8, bool) = StandardUniform.sample(&mut rng);
 /// ```
 #[derive(Clone, Copy, Debug, Default)]
 pub struct StandardUniform;
@@ -473,7 +473,7 @@ impl SampleString for StandardUniform {
 /// };
 ///
 /// let d = Bernoulli::new(0.3).unwrap();
-/// let v: bool = d.sample(&mut rand::rng());
+/// let _v: bool = d.sample(&mut rand::rng());
 /// assert!(Bernoulli::new(1.0).unwrap().sample(&mut rand::rng()));
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
