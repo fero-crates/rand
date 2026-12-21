@@ -293,7 +293,7 @@ fn pcg32(state: &mut u64) -> u32 {
 /// Fills dest with next_u64 (8 bytes at a time, little-endian), the rest
 /// from one more next_u64 or next_u32 (as rand_core's
 /// fill_bytes_via_next).
-pub fn fill_bytes_via_next<R: RngCore + ?Sized>(rng: &mut R, dest: &mut [u8]) {
+pub(crate) fn fill_bytes_via_next<R: RngCore + ?Sized>(rng: &mut R, dest: &mut [u8]) {
     let n = dest.len();
     let mut i = 0;
     while i + 8 <= n {

@@ -31,7 +31,7 @@ extern "C" {
 
 /// Fills dest with random bytes from the operating system.
 #[cfg(target_os = "macos")]
-pub fn fill(dest: &mut [u8]) -> Result<(), OsError> {
+pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
     // getentropy gives at most 256 bytes a call.
     let mut i = 0;
     while i < dest.len() {
@@ -65,7 +65,7 @@ const ENOSYS: i32 = 38;
 const EPERM: i32 = 1;
 
 #[cfg(target_os = "linux")]
-pub fn fill(dest: &mut [u8]) -> Result<(), OsError> {
+pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
     let mut i = 0;
     while i < dest.len() {
         let r = unsafe {
@@ -113,7 +113,7 @@ fn fill_urandom(dest: &mut [u8]) -> Result<(), OsError> {
 }
 
 #[cfg(target_os = "windows")]
-pub fn fill(dest: &mut [u8]) -> Result<(), OsError> {
+pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
     let mut i = 0;
     while i < dest.len() {
         let mut v: u32 = 0;
@@ -132,7 +132,7 @@ pub fn fill(dest: &mut [u8]) -> Result<(), OsError> {
 }
 
 #[cfg(target_os = "js")]
-pub fn fill(dest: &mut [u8]) -> Result<(), OsError> {
+pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
     if dest.len() > 0 {
         unsafe { js_random(dest.as_mut_ptr() as usize as u32, dest.len() as u32) };
     }

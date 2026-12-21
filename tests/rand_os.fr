@@ -1,8 +1,9 @@
+use std::sync::{Arc, Mutex};
+
+use rand::rngs::OsRng;
 // std::rand: the OS source, the thread-local generator from many OS threads
 // at once, and random() / random_iter() of several types.
 use rand::{self, Rng, RngCore, TryRngCore};
-use rand::rngs::OsRng;
-use std::sync::{Arc, Mutex};
 
 #[test]
 fn os_source() {

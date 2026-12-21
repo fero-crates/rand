@@ -1,11 +1,11 @@
 //! Random choice and shuffling, as `rand::seq`.
 //!
-//! - [`IndexedRandom`](crate::seq::IndexedRandom) (`choose`,
-//!   `choose_multiple`), [`IndexedMutRandom`](crate::seq::IndexedMutRandom)
-//!   (`choose_mut`) and [`SliceRandom`](crate::seq::SliceRandom) (`shuffle`,
-//!   `partial_shuffle`) for slices, `Vec`s and arrays;
-//! - [`IteratorRandom`](crate::seq::IteratorRandom) (`choose`, `choose_stable`,
-//!   `choose_multiple`) for iterators.
+//! - [`IndexedRandom`](crate::seq::IndexedRandom) (`choose`, `choose_multiple`),
+//!   [`IndexedMutRandom`](crate::seq::IndexedMutRandom) (`choose_mut`) and
+//!   [`SliceRandom`](crate::seq::SliceRandom) (`shuffle`, `partial_shuffle`) for slices, `Vec`s and
+//!   arrays;
+//! - [`IteratorRandom`](crate::seq::IteratorRandom) (`choose`, `choose_stable`, `choose_multiple`)
+//!   for iterators.
 //!
 //! # Examples
 //!
@@ -209,7 +209,7 @@ impl<T> SliceRandom for [T] {
         amount: usize,
     ) -> (&mut [T], &mut [T]) {
         let n = self.len();
-        let m = if amount < n { n - amount } else { 0 };
+        let m = n.saturating_sub(amount);
         let mut i = m;
         if n < 0xffffffff {
             let mut ch = IncreasingUniform::new(m as u32);

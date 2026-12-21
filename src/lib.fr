@@ -1,13 +1,13 @@
+#![deny(missing_docs)]
 //! Random number generation and distributions.
 //!
-//! - Generators: [`rng()`](crate::rng) (the thread's generator, seeded from the
-//!   operating system), [`StdRng`](crate::rngs::StdRng) and
-//!   [`SmallRng`](crate::rngs::SmallRng) (seedable, reproducible),
-//!   [`OsRng`](crate::rngs::OsRng) (the operating system's source).
-//! - The [`Rng`](crate::Rng) methods draw values: `random`, `random_range`,
-//!   `random_bool`, `fill`, `sample`...
-//! - [`distr`](crate::distr) has distributions, and [`seq`](crate::seq) picks
-//!   from and shuffles sequences.
+//! - Generators: [`rng()`](crate::rng) (the thread's generator, seeded from the operating system),
+//!   [`StdRng`](crate::rngs::StdRng) and [`SmallRng`](crate::rngs::SmallRng) (seedable,
+//!   reproducible), [`OsRng`](crate::rngs::OsRng) (the operating system's source).
+//! - The [`Rng`](crate::Rng) methods draw values: `random`, `random_range`, `random_bool`, `fill`,
+//!   `sample`...
+//! - [`distr`](crate::distr) has distributions, and [`seq`](crate::seq) picks from and shuffles
+//!   sequences.
 //!
 //! Random values of a type come from the
 //! [`StandardUniform`](crate::distr::StandardUniform) distribution: every
