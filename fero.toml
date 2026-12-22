@@ -1,6 +1,6 @@
 [package]
 name = "rand"
-version = "0.1.4"
+version = "0.1.5"
 description = "Cryptographic and fast random number generators, distributions, and shuffling"
 license = "MIT"
 repository = "https://github.com/fero-crates/rand"

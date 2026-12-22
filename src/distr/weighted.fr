@@ -132,9 +132,8 @@ where
         if total == zero {
             return Err(Error::InsufficientNonZero);
         }
-        let distr = match Uniform::new(zero, total.clone()) {
-            Ok(d) => d,
-            Err(_) => return Err(Error::InvalidWeight),
+        let Ok(distr) = Uniform::new(zero, total.clone()) else {
+            return Err(Error::InvalidWeight);
         };
         Ok(WeightedIndex {
             cumulative,
