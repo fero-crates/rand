@@ -101,8 +101,9 @@ where
     /// # Errors
     ///
     /// [`Error::InvalidInput`] if there are no weights,
-    /// [`Error::InvalidWeight`] if one is negative or NaN, and
-    /// [`Error::InsufficientNonZero`] if all are zero.
+    /// [`Error::InvalidWeight`] if a weight is negative, NaN, or infinite,
+    /// [`Error::InsufficientNonZero`] if all weights are zero, and
+    /// [`Error::Overflow`] if the sum of the weights overflows.
     pub fn new<I>(weights: I) -> Result<WeightedIndex<X>, Error>
     where
         I: IntoIterator,
@@ -117,17 +118,21 @@ where
             None => return Err(Error::InvalidInput),
         };
         let zero = X::default();
-        if !total.ge(&zero) {
+        if !total.ge(&zero) || X::check_range(&zero, &total, true).is_err() {
             return Err(Error::InvalidWeight);
         }
         let mut cumulative: Vec<X> = Vec::new();
         for w in it {
             let w: &X = Borrow::borrow(&w);
-            if !w.ge(&zero) {
+            if !w.ge(&zero) || X::check_range(&zero, w, true).is_err() {
                 return Err(Error::InvalidWeight);
             }
             cumulative.push(total.clone());
-            total = total + w.clone();
+            let next_total = total.clone() + w.clone();
+            if next_total.lt(&total) || X::check_range(&zero, &next_total, true).is_err() {
+                return Err(Error::Overflow);
+            }
+            total = next_total;
         }
         if total == zero {
             return Err(Error::InsufficientNonZero);

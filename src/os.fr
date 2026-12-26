@@ -1,8 +1,9 @@
-//! The operating system's random source: getentropy on macOS, the
-//! getrandom system call on Linux and Android (/dev/urandom on kernels
-//! without it), rand_s (RtlGenRandom) on Windows.
+//! The operating system's random source: `getentropy` on macOS, the
+//! `getrandom` system call on Linux x86_64/aarch64 (falling back to
+//! `/dev/urandom`), `rand_s` on Windows, browser Web Crypto on `js-wasm32`,
+//! and `/dev/urandom` on other Unix/Android targets.
 
-#[cfg(target_os = "linux")]
+#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "js")))]
 use std::io::Read;
 
 use crate::core::OsError;
@@ -12,7 +13,10 @@ extern "C" {
     fn getentropy(buf: *mut u8, n: usize) -> i32;
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "x86_64", target_arch = "aarch64")
+))]
 extern "C" {
     fn syscall(n: i64, ...) -> i64;
 }
@@ -57,14 +61,26 @@ const SYS_GETRANDOM: i64 = 318;
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
 const SYS_GETRANDOM: i64 = 278;
 
-#[cfg(target_os = "linux")]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "x86_64", target_arch = "aarch64")
+))]
 const EINTR: i32 = 4;
-#[cfg(target_os = "linux")]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "x86_64", target_arch = "aarch64")
+))]
 const ENOSYS: i32 = 38;
-#[cfg(target_os = "linux")]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "x86_64", target_arch = "aarch64")
+))]
 const EPERM: i32 = 1;
 
-#[cfg(target_os = "linux")]
+#[cfg(all(
+    target_os = "linux",
+    any(target_arch = "x86_64", target_arch = "aarch64")
+))]
 pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
     let mut i = 0;
     while i < dest.len() {
@@ -92,7 +108,20 @@ pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
     Ok(())
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(not(any(
+    target_os = "macos",
+    target_os = "windows",
+    target_os = "js",
+    all(
+        target_os = "linux",
+        any(target_arch = "x86_64", target_arch = "aarch64")
+    )
+)))]
+pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
+    fill_urandom(dest)
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "js")))]
 fn fill_urandom(dest: &mut [u8]) -> Result<(), OsError> {
     let mut f = match std::fs::File::open("/dev/urandom") {
         Ok(f) => f,

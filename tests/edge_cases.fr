@@ -1,0 +1,94 @@
+use rand::{
+    self, Rng, SeedableRng,
+    distr::{Distribution, Uniform, WeightedIndex, weighted::Error as WeightedError},
+    rngs::{StdRng, mock::StepRng},
+};
+
+#[test]
+fn isize_uniform_ranges() {
+    let mut rng = StdRng::seed_from_u64(12345);
+    let half = Uniform::new_inclusive(isize::MIN, 0isize).unwrap();
+    let full = Uniform::new_inclusive(isize::MIN, isize::MAX).unwrap();
+
+    for _ in 0..200 {
+        let a: isize = rng.random_range(isize::MIN..=0isize);
+        assert!(a <= 0);
+        let b: isize = rng.random_range(isize::MIN..0isize);
+        assert!(b < 0);
+        let c: isize = half.sample(&mut rng);
+        assert!(c <= 0);
+        let _d: isize = full.sample(&mut rng);
+        let e: isize = rng.random_range(-50isize..50isize);
+        assert!(e >= -50 && e < 50);
+    }
+}
+
+#[test]
+fn float_range_inclusive_and_exclusive_bounds() {
+    let mut max_rng = StepRng::new(u64::MAX, 0);
+
+    // Inclusive ranges can reach the upper bound.
+    let f64_inc = max_rng.random_range(0.0f64..=1.0f64);
+    assert_eq!(f64_inc, 1.0f64);
+    let f32_inc = max_rng.random_range(0.0f32..=1.0f32);
+    assert_eq!(f32_inc, 1.0f32);
+
+    // Exclusive ranges stay strictly below high, including adjacent floats.
+    let f64_exc = max_rng.random_range(0.0f64..1.0f64);
+    assert!(f64_exc >= 0.0f64 && f64_exc < 1.0f64);
+    let f32_exc = max_rng.random_range(0.0f32..1.0f32);
+    assert!(f32_exc >= 0.0f32 && f32_exc < 1.0f32);
+
+    let hi64 = 1.0f64 + f64::EPSILON;
+    let adj64 = max_rng.random_range(1.0f64..hi64);
+    assert!(adj64 >= 1.0f64 && adj64 < hi64);
+    let adj64_u = Uniform::new(1.0f64, hi64).unwrap().sample(&mut max_rng);
+    assert!(adj64_u >= 1.0f64 && adj64_u < hi64);
+
+    let hi32 = 1.0f32 + f32::EPSILON;
+    let adj32 = max_rng.random_range(1.0f32..hi32);
+    assert!(adj32 >= 1.0f32 && adj32 < hi32);
+    let adj32_u = Uniform::new(1.0f32, hi32).unwrap().sample(&mut max_rng);
+    assert!(adj32_u >= 1.0f32 && adj32_u < hi32);
+
+    let neg_hi64 = -1.0f64 + f64::EPSILON / 2.0f64;
+    let neg_adj = max_rng.random_range(-1.0f64..neg_hi64);
+    assert!(neg_adj >= -1.0f64 && neg_adj < neg_hi64);
+}
+
+#[test]
+fn weighted_index_detects_overflow() {
+    assert_eq!(
+        WeightedIndex::new([u8::MAX, u8::MAX]).unwrap_err(),
+        WeightedError::Overflow
+    );
+    assert_eq!(
+        WeightedIndex::new([u32::MAX, 1u32]).unwrap_err(),
+        WeightedError::Overflow
+    );
+    assert_eq!(
+        WeightedIndex::new([i32::MAX, 1i32]).unwrap_err(),
+        WeightedError::Overflow
+    );
+    assert_eq!(
+        WeightedIndex::new([f64::MAX, f64::MAX]).unwrap_err(),
+        WeightedError::Overflow
+    );
+    assert_eq!(
+        WeightedIndex::new([f64::INFINITY, 1.0]).unwrap_err(),
+        WeightedError::InvalidWeight
+    );
+    assert_eq!(
+        WeightedIndex::new([1.0, f64::INFINITY]).unwrap_err(),
+        WeightedError::InvalidWeight
+    );
+}
+
+#[test]
+fn thread_rng_and_array_sampling() {
+    let mut r = rand::rng();
+    let arr: [u32; 4] = r.random();
+    assert_eq!(arr.len(), 4);
+    let mut buf = [0u8; 64];
+    r.fill(&mut buf);
+}

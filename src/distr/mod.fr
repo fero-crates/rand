@@ -362,6 +362,23 @@ where
     }
 }
 
+struct ArrayInitGuard<T> {
+    ptr: *mut T,
+    init: usize,
+}
+
+impl<T> Drop for ArrayInitGuard<T> {
+    fn drop(&mut self) {
+        let mut i = 0;
+        while i < self.init {
+            unsafe {
+                std::ptr::drop_in_place(self.ptr.add(i));
+            }
+            i += 1;
+        }
+    }
+}
+
 impl<T, const N: usize> Distribution<[T; N]> for StandardUniform
 where
     StandardUniform: Distribution<T>,
@@ -369,12 +386,15 @@ where
     fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> [T; N] {
         let mut out: std::mem::MaybeUninit<[T; N]> = std::mem::MaybeUninit::uninit();
         let p = out.as_mut_ptr() as *mut T;
+        let mut guard = ArrayInitGuard { ptr: p, init: 0 };
         for i in 0..N {
             let x: T = self.sample(rng);
             unsafe {
                 std::ptr::write(p.add(i), x);
             }
+            guard.init = i + 1;
         }
+        std::mem::forget(guard);
         unsafe { out.assume_init() }
     }
 }

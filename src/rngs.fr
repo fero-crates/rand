@@ -10,7 +10,7 @@
 //! | [`mock::StepRng`](crate::rngs::mock::StepRng) | a counter, for tests | no | no |
 
 use std::{
-    cell::UnsafeCell,
+    cell::RefCell,
     fmt::{self, Debug, Formatter},
     rc::Rc,
 };
@@ -40,7 +40,7 @@ use crate::core::{ChaChaCore, CryptoRng, OsError, RngCore, SeedableRng, TryRngCo
 #[derive(Clone)]
 pub struct ThreadRng {
     // Rc is !Send and !Sync, pinning ThreadRng to its creating thread.
-    rng: Rc<UnsafeCell<ThreadState>>,
+    rng: Rc<RefCell<ThreadState>>,
 }
 
 struct ThreadState {
@@ -79,11 +79,11 @@ impl ThreadState {
 }
 
 #[thread_local]
-static THREAD_RNG_KEY: Rc<UnsafeCell<ThreadState>> = Rc::new(UnsafeCell::new(ThreadState::new()));
+static THREAD_RNG_KEY: Rc<RefCell<ThreadState>> = Rc::new(RefCell::new(ThreadState::new()));
 
 pub(crate) fn thread_rng() -> ThreadRng {
     ThreadRng {
-        rng: THREAD_RNG_KEY.with(|t: &Rc<UnsafeCell<ThreadState>>| t.clone()),
+        rng: THREAD_RNG_KEY.with(|t: &Rc<RefCell<ThreadState>>| t.clone()),
     }
 }
 
@@ -95,13 +95,13 @@ impl Default for ThreadRng {
 
 impl RngCore for ThreadRng {
     fn next_u32(&mut self) -> u32 {
-        let st = unsafe { &mut *self.rng.get() };
+        let mut st = self.rng.borrow_mut();
         st.check_reseed(4);
         st.core.next_u32()
     }
 
     fn next_u64(&mut self) -> u64 {
-        let st = unsafe { &mut *self.rng.get() };
+        let mut st = self.rng.borrow_mut();
         st.check_reseed(8);
         st.core.next_u64()
     }
@@ -116,7 +116,7 @@ impl RngCore for ThreadRng {
                 dest.len()
             };
             let part = &mut dest[i..end];
-            let st = unsafe { &mut *self.rng.get() };
+            let mut st = self.rng.borrow_mut();
             st.check_reseed(part.len() as i64);
             st.core.fill_bytes(part);
             i = end;

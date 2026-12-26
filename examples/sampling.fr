@@ -1,0 +1,44 @@
+//! Demonstrates reproducible seeding, uniform ranges, weighted choice,
+//! alphanumeric token generation, and slice shuffling with `rand`.
+
+use rand::{
+    Rng, SeedableRng,
+    distr::{Alphanumeric, Distribution, SampleString, Uniform, WeightedIndex},
+    rngs::StdRng,
+    seq::{IndexedRandom, SliceRandom},
+};
+
+fn main() {
+    // Reproducible generator from a fixed seed.
+    let mut rng = StdRng::seed_from_u64(42);
+
+    // Uniform distribution for repeated draws over the same range.
+    let die = Uniform::new_inclusive(1, 6).unwrap();
+    let mut rolls = Vec::new();
+    for _ in 0..5 {
+        rolls.push(die.sample(&mut rng));
+    }
+    println!("Dice rolls: {:?}", rolls);
+
+    // Float range sampling and weighted selection.
+    let temp: f64 = rng.random_range(18.0..=24.0);
+    println!("Sampled temperature: {:.2}", temp);
+
+    let tiers = ["common", "rare", "epic"];
+    let weights = WeightedIndex::new([70, 25, 5]).unwrap();
+    let mut picks = Vec::new();
+    for _ in 0..6 {
+        picks.push(tiers[weights.sample(&mut rng)]);
+    }
+    println!("Weighted picks: {:?}", picks);
+
+    // Random alphanumeric token generation.
+    let token = Alphanumeric.sample_string(&mut rng, 16);
+    println!("Token: {}", token);
+
+    // Shuffling and choosing from a slice.
+    let mut deck = vec!["A", "K", "Q", "J", "10", "9"];
+    deck.shuffle(&mut rng);
+    let top = deck.choose(&mut rng).unwrap();
+    println!("Shuffled deck: {:?} (picked {})", deck, top);
+}
