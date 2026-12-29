@@ -57,3 +57,16 @@ fn random_values_in_range() {
     let bs: Vec<u8> = rand::random_iter::<u8>().take(16).collect();
     assert_eq!(bs.len(), 16);
 }
+
+#[test]
+fn thread_rng_can_be_reseeded() {
+    let mut a = rand::rng();
+    a.reseed().expect("the OS source works");
+    // The clone is a handle to the same generator.
+    let mut b = a.clone();
+    let x: u64 = a.random();
+    let y: u64 = b.random();
+    b.reseed().unwrap();
+    let z: u64 = a.random();
+    assert!(x != y && y != z && x != z);
+}

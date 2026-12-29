@@ -27,6 +27,10 @@ use crate::core::{ChaChaCore, CryptoRng, OsError, RngCore, SeedableRng, TryRngCo
 /// `ThreadRng` is a lightweight handle to the current thread's generator and
 /// is neither `Send` nor `Sync`.
 ///
+/// After a `fork` of the process both sides hold the same state and draw the
+/// same values until the next reseed: call [`ThreadRng::reseed`] in the child
+/// before it draws anything that has to stay secret.
+///
 /// # Examples
 ///
 /// ```
@@ -84,6 +88,24 @@ static THREAD_RNG_KEY: Rc<RefCell<ThreadState>> = Rc::new(RefCell::new(ThreadSta
 pub(crate) fn thread_rng() -> ThreadRng {
     ThreadRng {
         rng: THREAD_RNG_KEY.with(|t: &Rc<RefCell<ThreadState>>| t.clone()),
+    }
+}
+
+impl ThreadRng {
+    /// Reseeds this thread's generator from the operating system at once,
+    /// instead of after the next 64 KiB. All handles of the thread share it.
+    ///
+    /// # Errors
+    ///
+    /// The error of the operating system's source; the old state stays in use
+    /// then.
+    pub fn reseed(&mut self) -> Result<(), OsError> {
+        let mut s = [0u8; 32];
+        crate::os::fill(&mut s[..])?;
+        let mut st = self.rng.borrow_mut();
+        st.core = ChaChaCore::new(&s, 12);
+        st.left = RESEED_AFTER;
+        Ok(())
     }
 }
 

@@ -162,7 +162,7 @@ pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
 
 #[cfg(target_os = "js")]
 pub(crate) fn fill(dest: &mut [u8]) -> Result<(), OsError> {
-    if dest.len() > 0 {
+    if !dest.is_empty() {
         unsafe { js_random(dest.as_mut_ptr() as usize as u32, dest.len() as u32) };
     }
     Ok(())

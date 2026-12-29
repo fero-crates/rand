@@ -161,8 +161,8 @@ where
 
 /// The default distribution of each type, what [`Rng::random`] draws:
 /// integers uniform over all their values, floats uniform in `[0, 1)`,
-/// `bool` fair, `char` uniform over the Unicode scalar values; tuples,
-/// arrays and `Option` of such types element by element.
+/// `bool` fair, `char` uniform over the Unicode scalar values; tuples and
+/// arrays of such types element by element.
 ///
 /// # Examples
 ///

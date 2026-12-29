@@ -311,7 +311,8 @@ pub trait Rng: RngCore {
     /// Returns a value drawn uniformly from `range`, `low..high` or
     /// `low..=high`.
     ///
-    /// Integers are unbiased. To draw many values from the same range, a
+    /// Integers have a bias too small to measure (Canon's method, as in rand
+    /// 0.9). To draw many values from the same range, a
     /// [`Uniform`](crate::distr::Uniform) distribution is faster.
     ///
     /// # Panics
